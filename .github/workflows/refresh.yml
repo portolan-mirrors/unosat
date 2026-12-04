@@ -84,6 +84,14 @@ jobs:
           path: ~/.cargo/bin/tylertoo
           key: tylertoo-${{ runner.os }}-${{ env.TYLERTOO_REV }}
 
+      # tylertoo-core's build script runs prost-build, which needs protoc.
+      - name: Install protoc
+        if: steps.tylertoo-cache.outputs.cache-hit != 'true'
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -yq protobuf-compiler
+          protoc --version
+
       - name: Build tylertoo
         if: steps.tylertoo-cache.outputs.cache-hit != 'true'
         run: |
