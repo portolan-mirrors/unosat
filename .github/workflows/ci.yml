@@ -25,8 +25,8 @@ jobs:
 
       # Separate tools: portolan-cli 0.9.0 requires rashid<0.4.0, and the
       # catalog is validated with rashid 0.4.x (tests/test_conformance.py).
-      # stac-check stays unpinned: the exemption in tests/test_stac_valid.py
-      # expires when a new release fixes the upstream crash.
+      # stac-check stays unpinned. tests/test_stac_valid.py asserts no named
+      # stac-check rule, so it needs no floor.
       - name: Install the validators
         run: |
           python -m pip install pyflakes stac-check
